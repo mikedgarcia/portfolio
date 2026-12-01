@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Journalism Portfolio</title>
+
+  <style>
+    :root {
+      --paper: #f3efe5;
+      --ink: #20211e;
+      --muted: #65665f;
+      --accent: #d14e35;
+      --card: #fffdf7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    header, main, footer {
+      width: min(100% - 40px, 1000px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 64px 0 36px;
+      border-bottom: 1px solid #c9c4b8;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-family: Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .clips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .clip {
+      display: flex;
+      min-height: 190px;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+      overflow: hidden;
+      border: 1px solid #ded9cd;
+      border-radius: 8px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .clip:hover, .clip:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px #20211e1a;
+    }
+
+    .clip:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* The record is drawn with CSS; no image file is needed. */
+    .record {
+      position: relative;
+      flex: 0 0 130px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid #444;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 0 20%, #ffffff12 20.5% 21%, transparent 21.5% 35%, #ffffff12 35.5% 36%, transparent 36.5% 50%, #ffffff12 50.5% 51%, transparent 51.5% 66%, #ffffff12 66.5% 67%, transparent 67.5%),
+        conic-gradient(from 20deg, #343434, #111, #303030, #101010, #343434);
+      box-shadow: 3px 5px 12px #0003;
+    }
+
+    .record::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 46px;
+      border: 1px solid #0002;
+      border-radius: 50%;
+      background: var(--label, var(--accent));
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+
+    .record::before {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #222;
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+
+    .clip-copy {
+      min-width: 0;
+    }
+
+    .publication {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .clip h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .clip p:last-child {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .about {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 24px 0 48px;
+      border-top: 1px solid #c9c4b8;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 420px) {
+      .clip {
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .record {
+        flex-basis: 96px;
+        width: 96px;
+        height: 96px;
+      }
+
+      .record::after {
+        width: 36px;
+        height: 36px;
+      }
+
+      .clip h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <p class="eyebrow">Journalism portfolio</p>
+    <h1>Your Name</h1>
+    <p class="intro">
+      I’m a journalist covering [your beats or areas of interest].
+      I report and write about [a little more about your work].
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="clips-heading">
+      <h2 id="clips-heading">Selected clips</h2>
+
+      <div class="clips">
+        <a class="clip" href="https://example.com/your-story">
+          <span class="record" style="--label: #d14e35" aria-hidden="true"></span>
+          <span class="clip-copy">
+            <span class="publication">Publication · 2026</span>
+            <h3>Headline of your first story</h3>
+            <span>Breaking news · Read the story ↗</span>
+          </span>
+        </a>
+
+        <a class="clip" href="https://example.com/another-story">
+          <span class="record" style="--label: #d7a93f" aria-hidden="true"></span>
+          <span class="clip-copy">
+            <span class="publication">Publication · 2025</span>
+            <h3>Headline of another story</h3>
+            <span>Arts and culture · Read the story ↗</span>
+          </span>
+        </a>
+
+        <a class="clip" href="https://example.com/one-more-story">
+          <span class="record" style="--label: #577b72" aria-hidden="true"></span>
+          <span class="clip-copy">
+            <span class="publication">Publication · 2025</span>
+            <h3>Headline of one more story</h3>
+            <span>Enterprise · Read the story ↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p class="about">
+        Add a short bio here: your current role, the subjects you cover,
+        and anything else you want editors or readers to know.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>Contact: <a href="mailto:you@example.com">you@example.com</a></p>
+  </footer>
+</body>
+</html>
+
