@@ -45,9 +45,12 @@
       text-transform: uppercase;
     }
 
+    h1, h2, .clip h3 {
+      font-family: Georgia, serif;
+    }
+
     h1 {
       margin: 0;
-      font-family: Georgia, serif;
       font-size: clamp(2.5rem, 7vw, 5rem);
       line-height: 1;
     }
@@ -65,7 +68,6 @@
 
     h2 {
       margin: 0 0 22px;
-      font-family: Georgia, serif;
       font-size: 2rem;
     }
 
@@ -77,9 +79,9 @@
 
     .clip {
       display: flex;
-      min-height: 190px;
+      min-height: 210px;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       padding: 20px;
       overflow: hidden;
       border: 1px solid #ded9cd;
@@ -90,7 +92,8 @@
       transition: transform 160ms ease, box-shadow 160ms ease;
     }
 
-    .clip:hover, .clip:focus-visible {
+    .clip:hover,
+    .clip:focus-visible {
       transform: translateY(-4px);
       box-shadow: 0 8px 20px #20211e1a;
     }
@@ -100,26 +103,47 @@
       outline-offset: 3px;
     }
 
-    /* The record is drawn with CSS; no image file is needed. */
-    .record {
+    /* Holder and record artwork */
+    .art {
       position: relative;
-      flex: 0 0 130px;
-      width: 130px;
-      height: 130px;
+      display: grid;
+      flex: 0 0 150px;
+      height: 160px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .record {
+      position: absolute;
+      z-index: 0;
+      left: 20px;
+      width: 118px;
+      height: 118px;
       border: 1px solid #444;
       border-radius: 50%;
       background:
-        radial-gradient(circle, transparent 0 20%, #ffffff12 20.5% 21%, transparent 21.5% 35%, #ffffff12 35.5% 36%, transparent 36.5% 50%, #ffffff12 50.5% 51%, transparent 51.5% 66%, #ffffff12 66.5% 67%, transparent 67.5%),
+        radial-gradient(circle,
+          transparent 0 20%,
+          #ffffff12 20.5% 21%,
+          transparent 21.5% 36%,
+          #ffffff12 36.5% 37%,
+          transparent 37.5% 52%,
+          #ffffff12 52.5% 53%,
+          transparent 53.5% 68%,
+          #ffffff12 68.5% 69%,
+          transparent 69.5%),
         conic-gradient(from 20deg, #343434, #111, #303030, #101010, #343434);
-      box-shadow: 3px 5px 12px #0003;
+      box-shadow: 3px 5px 12px #0004;
+      transform: translateX(0);
+      transition: transform 250ms ease;
     }
 
-    .record::after {
+    .record::before {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border: 1px solid #0002;
       border-radius: 50%;
       background: var(--label, var(--accent));
@@ -127,9 +151,8 @@
       transform: translate(-50%, -50%);
     }
 
-    .record::before {
+    .record::after {
       position: absolute;
-      z-index: 1;
       top: 50%;
       left: 50%;
       width: 5px;
@@ -138,6 +161,72 @@
       background: #222;
       content: "";
       transform: translate(-50%, -50%);
+    }
+
+    .carton {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 112px;
+      height: 126px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #262621;
+      border-radius: 3px 3px 7px 7px;
+      background: var(--carton, #e8be55);
+      box-shadow: 3px 5px 10px #0002;
+      text-align: center;
+    }
+
+    /* Folded top of the milk carton */
+    .carton::before {
+      position: absolute;
+      top: -22px;
+      left: -2px;
+      width: 112px;
+      height: 25px;
+      border: 2px solid #262621;
+      background: var(--carton, #e8be55);
+      clip-path: polygon(0 35%, 50% 0, 100% 35%, 100% 100%, 0 100%);
+      content: "";
+    }
+
+    .carton::after {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      width: 2px;
+      height: 18px;
+      background: #262621;
+      content: "";
+      transform: rotate(55deg);
+      transform-origin: bottom;
+    }
+
+    .carton-label {
+      position: relative;
+      z-index: 1;
+      padding: 10px 6px;
+      color: #262621;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .carton-label strong {
+      display: block;
+      margin: 5px 0;
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      letter-spacing: 0;
+    }
+
+    /* Pull the record out when someone hovers or tabs to a clip */
+    .clip:hover .record,
+    .clip:focus-visible .record {
+      transform: translateX(42px) rotate(12deg);
     }
 
     .clip-copy {
@@ -155,12 +244,11 @@
 
     .clip h3 {
       margin: 0 0 8px;
-      font-family: Georgia, serif;
       font-size: 1.25rem;
       line-height: 1.2;
     }
 
-    .clip p:last-child {
+    .clip-description {
       margin: 0;
       color: var(--muted);
       font-size: 0.9rem;
@@ -182,21 +270,16 @@
       text-underline-offset: 3px;
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 440px) {
       .clip {
-        gap: 14px;
+        gap: 12px;
         padding: 14px;
       }
 
-      .record {
-        flex-basis: 96px;
-        width: 96px;
-        height: 96px;
-      }
-
-      .record::after {
-        width: 36px;
-        height: 36px;
+      .art {
+        flex-basis: 120px;
+        transform: scale(0.85);
+        transform-origin: center left;
       }
 
       .clip h3 {
@@ -206,7 +289,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        scroll-behavior: auto !important;
         transition: none !important;
       }
     }
@@ -229,29 +311,59 @@
 
       <div class="clips">
         <a class="clip" href="https://example.com/your-story">
-          <span class="record" style="--label: #d14e35" aria-hidden="true"></span>
+          <span class="art" aria-hidden="true">
+            <span class="record" style="--label: #d14e35"></span>
+            <span class="carton" style="--carton: #e8be55">
+              <span class="carton-label">
+                Your
+                <strong>Story</strong>
+                001
+              </span>
+            </span>
+          </span>
+
           <span class="clip-copy">
             <span class="publication">Publication · 2026</span>
             <h3>Headline of your first story</h3>
-            <span>Breaking news · Read the story ↗</span>
+            <span class="clip-description">Breaking news · Read the story ↗</span>
           </span>
         </a>
 
         <a class="clip" href="https://example.com/another-story">
-          <span class="record" style="--label: #d7a93f" aria-hidden="true"></span>
+          <span class="art" aria-hidden="true">
+            <span class="record" style="--label: #577b72"></span>
+            <span class="carton" style="--carton: #a8c1ad">
+              <span class="carton-label">
+                Your
+                <strong>Story</strong>
+                002
+              </span>
+            </span>
+          </span>
+
           <span class="clip-copy">
             <span class="publication">Publication · 2025</span>
             <h3>Headline of another story</h3>
-            <span>Arts and culture · Read the story ↗</span>
+            <span class="clip-description">Arts and culture · Read the story ↗</span>
           </span>
         </a>
 
         <a class="clip" href="https://example.com/one-more-story">
-          <span class="record" style="--label: #577b72" aria-hidden="true"></span>
+          <span class="art" aria-hidden="true">
+            <span class="record" style="--label: #d14e35"></span>
+            <span class="carton" style="--carton: #e7a08e">
+              <span class="carton-label">
+                Your
+                <strong>Story</strong>
+                003
+              </span>
+            </span>
+          </span>
+
           <span class="clip-copy">
             <span class="publication">Publication · 2025</span>
             <h3>Headline of one more story</h3>
-            <span>Enterprise · Read the story ↗</span>
+            <span class="clip-description">Enterprise · Read the story ↗</span>
           </span>
         </a>
       </div>
