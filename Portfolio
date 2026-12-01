@@ -10,8 +10,8 @@
       --paper: #f3efe5;
       --ink: #20211e;
       --muted: #65665f;
-      --accent: #d14e35;
-      --card: #fffdf7;
+      --wood: #8b5b3d;
+      --wood-dark: #68432f;
     }
 
     * {
@@ -38,14 +38,14 @@
 
     .eyebrow {
       margin: 0 0 10px;
-      color: var(--accent);
+      color: #b74731;
       font-size: 0.8rem;
       font-weight: bold;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    h1, h2, .clip h3 {
+    h1, h2, .story-title {
       font-family: Georgia, serif;
     }
 
@@ -67,191 +67,177 @@
     }
 
     h2 {
-      margin: 0 0 22px;
+      margin: 0 0 8px;
       font-size: 2rem;
     }
 
-    .clips {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+    .hint {
+      margin: 0 0 22px;
+      color: var(--muted);
     }
 
-    .clip {
+    /* The record crate */
+    .crate {
+      position: relative;
       display: flex;
-      min-height: 210px;
-      align-items: center;
-      gap: 20px;
-      padding: 20px;
-      overflow: hidden;
-      border: 1px solid #ded9cd;
+      gap: 14px;
+      min-height: 335px;
+      align-items: flex-end;
+      padding: 26px 20px 52px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 10px solid var(--wood-dark);
+      border-bottom-width: 18px;
       border-radius: 8px;
-      background: var(--card);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #ffffff0c 0 2px,
+          transparent 2px 34px
+        ),
+        var(--wood);
+      box-shadow: 0 10px 18px #35241d26;
+    }
+
+    /* Front rail of the crate */
+    .crate::after {
+      position: absolute;
+      z-index: 5;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 30px;
+      border-top: 5px solid var(--wood-dark);
+      background: var(--wood);
+      content: "";
+      pointer-events: none;
+    }
+
+    .story {
+      position: relative;
+      display: block;
+      flex: 0 0 160px;
       color: inherit;
       text-decoration: none;
-      transition: transform 160ms ease, box-shadow 160ms ease;
+      outline-offset: 5px;
     }
 
-    .clip:hover,
-    .clip:focus-visible {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px #20211e1a;
+    .story:focus-visible {
+      outline: 3px solid white;
     }
 
-    .clip:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    /* Holder and record artwork */
     .art {
       position: relative;
-      display: grid;
-      flex: 0 0 150px;
-      height: 160px;
-      place-items: center;
-      isolation: isolate;
+      display: block;
+      height: 205px;
+      perspective: 600px;
     }
 
-    .record {
+    /* Vinyl sits behind the sleeve and slides out on hover */
+    .vinyl {
       position: absolute;
-      z-index: 0;
-      left: 20px;
-      width: 118px;
-      height: 118px;
-      border: 1px solid #444;
+      z-index: 1;
+      top: 18px;
+      left: 24px;
+      width: 142px;
+      height: 142px;
+      border: 1px solid #555;
       border-radius: 50%;
       background:
         radial-gradient(circle,
-          transparent 0 20%,
-          #ffffff12 20.5% 21%,
-          transparent 21.5% 36%,
-          #ffffff12 36.5% 37%,
-          transparent 37.5% 52%,
-          #ffffff12 52.5% 53%,
-          transparent 53.5% 68%,
-          #ffffff12 68.5% 69%,
-          transparent 69.5%),
-        conic-gradient(from 20deg, #343434, #111, #303030, #101010, #343434);
-      box-shadow: 3px 5px 12px #0004;
-      transform: translateX(0);
+          #b74731 0 13%,
+          #222 13.5% 15%,
+          transparent 15.5% 28%,
+          #ffffff18 28.5% 29%,
+          transparent 29.5% 44%,
+          #ffffff18 44.5% 45%,
+          transparent 45.5% 60%,
+          #ffffff18 60.5% 61%,
+          transparent 61.5%),
+        conic-gradient(#333, #111, #292929, #101010, #333);
+      box-shadow: 2px 5px 10px #0006;
       transition: transform 250ms ease;
     }
 
-    .record::before {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 44px;
-      height: 44px;
-      border: 1px solid #0002;
-      border-radius: 50%;
-      background: var(--label, var(--accent));
-      content: "";
-      transform: translate(-50%, -50%);
-    }
-
-    .record::after {
+    .vinyl::after {
       position: absolute;
       top: 50%;
       left: 50%;
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #222;
+      background: #111;
       content: "";
       transform: translate(-50%, -50%);
     }
 
-    .carton {
-      position: relative;
-      z-index: 1;
+    /* Story sleeve */
+    .sleeve {
+      position: absolute;
+      z-index: 2;
+      top: 14px;
+      left: 0;
       display: flex;
-      width: 112px;
-      height: 126px;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #262621;
-      border-radius: 3px 3px 7px 7px;
-      background: var(--carton, #e8be55);
-      box-shadow: 3px 5px 10px #0002;
-      text-align: center;
+      width: 138px;
+      height: 176px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid #2225;
+      background: var(--sleeve, #e7bd56);
+      box-shadow: 2px 5px 10px #0004;
+      transition: transform 250ms ease;
     }
 
-    /* Folded top of the milk carton */
-    .carton::before {
+    .sleeve::before {
       position: absolute;
-      top: -22px;
-      left: -2px;
-      width: 112px;
-      height: 25px;
-      border: 2px solid #262621;
-      background: var(--carton, #e8be55);
-      clip-path: polygon(0 35%, 50% 0, 100% 35%, 100% 100%, 0 100%);
+      inset: 8px;
+      border: 1px solid #2225;
       content: "";
+      pointer-events: none;
     }
 
-    .carton::after {
-      position: absolute;
-      top: -19px;
-      left: 50%;
-      width: 2px;
-      height: 18px;
-      background: #262621;
-      content: "";
-      transform: rotate(55deg);
-      transform-origin: bottom;
-    }
-
-    .carton-label {
+    .sleeve-top, .sleeve-bottom {
       position: relative;
       z-index: 1;
-      padding: 10px 6px;
-      color: #262621;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: bold;
       letter-spacing: 0.1em;
-      line-height: 1.3;
       text-transform: uppercase;
     }
 
-    .carton-label strong {
-      display: block;
-      margin: 5px 0;
+    .sleeve-center {
+      position: relative;
+      z-index: 1;
       font-family: Georgia, serif;
-      font-size: 1.35rem;
-      letter-spacing: 0;
-    }
-
-    /* Pull the record out when someone hovers or tabs to a clip */
-    .clip:hover .record,
-    .clip:focus-visible .record {
-      transform: translateX(42px) rotate(12deg);
-    }
-
-    .clip-copy {
-      min-width: 0;
-    }
-
-    .publication {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .clip h3 {
-      margin: 0 0 8px;
       font-size: 1.25rem;
+      font-weight: bold;
+      line-height: 1.05;
+    }
+
+    .story:hover .sleeve,
+    .story:focus-visible .sleeve {
+      transform: translateY(-24px) rotate(-3deg);
+    }
+
+    .story:hover .vinyl,
+    .story:focus-visible .vinyl {
+      transform: translate(54px, -8px) rotate(12deg);
+    }
+
+    .story-title {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: bold;
       line-height: 1.2;
     }
 
-    .clip-description {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .story-meta {
+      display: block;
+      margin-top: 5px;
+      color: #f8eee0;
+      font-size: 0.78rem;
     }
 
     .about {
@@ -266,24 +252,18 @@
 
     footer a {
       color: var(--ink);
-      text-decoration-color: var(--accent);
       text-underline-offset: 3px;
     }
 
-    @media (max-width: 440px) {
-      .clip {
-        gap: 12px;
-        padding: 14px;
+    @media (max-width: 500px) {
+      .crate {
+        gap: 10px;
+        padding-right: 14px;
+        padding-left: 14px;
       }
 
-      .art {
-        flex-basis: 120px;
-        transform: scale(0.85);
-        transform-origin: center left;
-      }
-
-      .clip h3 {
-        font-size: 1.1rem;
+      .story {
+        flex-basis: 145px;
       }
     }
 
@@ -308,63 +288,58 @@
   <main>
     <section aria-labelledby="clips-heading">
       <h2 id="clips-heading">Selected clips</h2>
+      <p class="hint">Hover over a record to pull it from the crate. Select it to read the story.</p>
 
-      <div class="clips">
-        <a class="clip" href="https://example.com/your-story">
+      <div class="crate">
+        <a class="story"
+           href="https://example.com/your-story"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Read: Headline of your first story">
           <span class="art" aria-hidden="true">
-            <span class="record" style="--label: #d14e35"></span>
-            <span class="carton" style="--carton: #e8be55">
-              <span class="carton-label">
-                Your
-                <strong>Story</strong>
-                001
-              </span>
+            <span class="vinyl"></span>
+            <span class="sleeve" style="--sleeve: #e7bd56">
+              <span class="sleeve-top">Selected clip · 001</span>
+              <span class="sleeve-center">Your<br>Story</span>
+              <span class="sleeve-bottom">Publication · 2026</span>
             </span>
           </span>
-
-          <span class="clip-copy">
-            <span class="publication">Publication · 2026</span>
-            <h3>Headline of your first story</h3>
-            <span class="clip-description">Breaking news · Read the story ↗</span>
-          </span>
+          <span class="story-title">Headline of your first story</span>
+          <span class="story-meta">Breaking news · Publication, 2026</span>
         </a>
 
-        <a class="clip" href="https://example.com/another-story">
+        <a class="story"
+           href="https://example.com/another-story"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Read: Headline of another story">
           <span class="art" aria-hidden="true">
-            <span class="record" style="--label: #577b72"></span>
-            <span class="carton" style="--carton: #a8c1ad">
-              <span class="carton-label">
-                Your
-                <strong>Story</strong>
-                002
-              </span>
+            <span class="vinyl"></span>
+            <span class="sleeve" style="--sleeve: #91b4a2">
+              <span class="sleeve-top">Selected clip · 002</span>
+              <span class="sleeve-center">Your<br>Story</span>
+              <span class="sleeve-bottom">Publication · 2025</span>
             </span>
           </span>
-
-          <span class="clip-copy">
-            <span class="publication">Publication · 2025</span>
-            <h3>Headline of another story</h3>
-            <span class="clip-description">Arts and culture · Read the story ↗</span>
-          </span>
+          <span class="story-title">Headline of another story</span>
+          <span class="story-meta">Arts and culture · Publication, 2025</span>
         </a>
 
-        <a class="clip" href="https://example.com/one-more-story">
+        <a class="story"
+           href="https://example.com/one-more-story"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Read: Headline of one more story">
           <span class="art" aria-hidden="true">
-            <span class="record" style="--label: #d14e35"></span>
-            <span class="carton" style="--carton: #e7a08e">
-              <span class="carton-label">
-                Your
-                <strong>Story</strong>
-                003
-              </span>
+            <span class="vinyl"></span>
+            <span class="sleeve" style="--sleeve: #d88770">
+              <span class="sleeve-top">Selected clip · 003</span>
+              <span class="sleeve-center">Your<br>Story</span>
+              <span class="sleeve-bottom">Publication · 2025</span>
             </span>
           </span>
-
-          <span class="clip-copy">
-            <span class="publication">Publication · 2025</span>
-            <h3>Headline of one more story</h3>
-            <span class="clip-description">Enterprise · Read the story ↗</span>
-          </span>
+          <span class="story-title">Headline of one more story</span>
+          <span class="story-meta">Enterprise · Publication, 2025</span>
         </a>
       </div>
     </section>
@@ -383,4 +358,3 @@
   </footer>
 </body>
 </html>
-
