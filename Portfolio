@@ -6,16 +6,13 @@
   <title>Your Name | Journalism Portfolio</title>
 
   <style>
-    :root {
-      --paper: #f3efe5;
-      --ink: #20211e;
-      --muted: #65665f;
-      --wood: #956746;
-      --wood-dark: #64432f;
-    }
+    * { box-sizing: border-box; }
 
-    * {
-      box-sizing: border-box;
+    :root {
+      --paper: #f2eee3;
+      --ink: #25251f;
+      --wood: #9a6845;
+      --wood-dark: #60412f;
     }
 
     body {
@@ -32,101 +29,78 @@
     }
 
     header {
-      padding: 64px 0 36px;
-      border-bottom: 1px solid #c9c4b8;
+      padding: 58px 0 32px;
+      border-bottom: 1px solid #c8c2b5;
     }
 
     .eyebrow {
-      margin: 0 0 10px;
-      color: #b74731;
+      color: #ad432f;
       font-size: 0.8rem;
       font-weight: bold;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    h1, h2, .headline {
-      font-family: Georgia, serif;
-    }
+    h1, h2, .headline { font-family: Georgia, serif; }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-size: clamp(2.7rem, 7vw, 5rem);
       line-height: 1;
     }
 
-    .intro {
-      max-width: 620px;
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
+    .intro { max-width: 620px; color: #65655d; }
 
-    section {
-      padding: 42px 0;
-    }
+    section { padding: 40px 0; }
 
-    h2 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-    }
+    h2 { margin: 0 0 6px; font-size: 2rem; }
 
-    .hint {
-      margin: 0 0 22px;
-      color: var(--muted);
-    }
+    .hint { margin: 0 0 20px; color: #65655d; }
 
-    /* The box holding the records */
+    /* The open top of the crate */
     .crate {
       position: relative;
-      height: 320px;
-      padding: 20px 20px 0;
+      height: 340px;
+      padding: 35px 20px 0;
       overflow: hidden;
-      border: 12px solid var(--wood-dark);
-      border-bottom-width: 18px;
+      border: 14px solid var(--wood-dark);
+      border-bottom-width: 20px;
       border-radius: 8px;
       background:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 38px,
-          #ffffff10 38px 41px
-        ),
-        #3c2a20;
-      box-shadow: 0 12px 22px #35241d30;
+        repeating-linear-gradient(90deg, #ffffff0b 0 3px, transparent 3px 42px),
+        #30231c;
+      box-shadow: 0 12px 22px #35241d33;
       isolation: isolate;
     }
 
-    /* Rear rim of the crate */
+    /* Back edge of the bin */
     .crate::before {
       position: absolute;
       z-index: 3;
       top: 0;
       right: 0;
       left: 0;
-      height: 14px;
+      height: 22px;
+      border-bottom: 5px solid var(--wood-dark);
       background: var(--wood);
       content: "";
       pointer-events: none;
     }
 
-    /* Front wall: covers the bottom of the sleeves */
+    /* Tall front wall makes the sleeves look tucked inside */
     .crate::after {
       position: absolute;
-      z-index: 4;
+      z-index: 5;
       right: 0;
       bottom: 0;
       left: 0;
-      height: 66px;
-      border-top: 7px solid var(--wood-dark);
+      height: 105px;
+      border-top: 8px solid var(--wood-dark);
       background:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 42px,
-          #ffffff12 42px 45px
-        ),
+        repeating-linear-gradient(90deg, #ffffff10 0 3px, transparent 3px 48px),
         var(--wood);
       content: "";
-      box-shadow: 0 -4px 8px #0004;
+      box-shadow: 0 -5px 12px #0005;
       pointer-events: none;
     }
 
@@ -134,53 +108,47 @@
       display: flex;
       height: 100%;
       align-items: flex-end;
-      gap: 14px;
+      gap: 18px;
       padding: 0 8px;
       overflow-x: auto;
       overflow-y: visible;
     }
 
-    .story {
+    .record-link {
       position: relative;
       z-index: 1;
       display: block;
-      flex: 0 0 150px;
-      height: 270px;
+      flex: 0 0 132px;
+      height: 280px;
       color: inherit;
       text-decoration: none;
-      outline-offset: 3px;
+      outline-offset: 4px;
     }
 
-    .story:hover,
-    .story:focus-visible {
-      z-index: 6;
+    .record-link:hover,
+    .record-link:focus-visible {
+      z-index: 8;
     }
 
-    .story:focus-visible {
-      outline: 3px solid white;
-    }
+    .record-link:focus-visible { outline: 3px solid white; }
 
+    /* Vinyl peeking from behind each sleeve */
     .vinyl {
       position: absolute;
       z-index: 1;
-      top: 25px;
-      left: 28px;
-      width: 132px;
-      height: 132px;
-      border: 1px solid #555;
+      top: 30px;
+      left: 30px;
+      width: 126px;
+      height: 126px;
+      border: 1px solid #666;
       border-radius: 50%;
       background:
-        radial-gradient(circle,
-          var(--label, #bd5035) 0 16%,
-          #222 16.5% 18%,
-          transparent 18.5% 34%,
-          #ffffff18 34.5% 35%,
-          transparent 35.5% 51%,
-          #ffffff18 51.5% 52%,
-          transparent 52.5% 68%),
+        radial-gradient(circle, var(--label, #bd5035) 0 17%, #222 18% 20%,
+          transparent 21% 39%, #ffffff20 40% 41%, transparent 42% 60%,
+          #ffffff20 61% 62%, transparent 63%),
         conic-gradient(#333, #111, #292929, #101010, #333);
-      box-shadow: 2px 4px 12px #0007;
-      transition: transform 260ms ease;
+      box-shadow: 2px 4px 10px #0008;
+      transition: transform 280ms ease;
     }
 
     .vinyl::after {
@@ -195,99 +163,71 @@
       transform: translate(-50%, -50%);
     }
 
+    /* Album sleeve, standing upright in the bin */
     .sleeve {
       position: absolute;
       z-index: 2;
       top: 12px;
       left: 0;
       display: flex;
-      width: 136px;
-      height: 220px;
+      width: 116px;
+      height: 245px;
       flex-direction: column;
       padding: 14px 12px;
-      border: 1px solid #2225;
-      background: var(--sleeve, #e5bd63);
-      box-shadow: 2px 5px 9px #0005;
-      transition: transform 260ms ease;
+      border: 1px solid #2226;
+      background:
+        linear-gradient(145deg, #ffffff22, transparent 45%),
+        var(--cover, #dfb95e);
+      box-shadow: 2px 5px 9px #0006;
+      transition: transform 280ms ease;
     }
 
-    .sleeve::after {
-      position: absolute;
-      inset: 8px;
-      border: 1px solid #2224;
-      content: "";
-      pointer-events: none;
-    }
-
-    .pub, .issue, .headline {
+    .publication, .number, .headline {
       position: relative;
       z-index: 1;
     }
 
-    .pub, .issue {
-      font-size: 0.63rem;
+    .publication, .number {
+      font-size: 0.62rem;
       font-weight: bold;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .headline {
-      margin: 17px 0 8px;
-      font-size: 1.1rem;
-      line-height: 1.1;
+      margin-top: 18px;
+      font-size: 1.05rem;
+      line-height: 1.08;
     }
 
-    .issue {
-      margin-top: auto;
-      color: #333b;
+    .number { margin-top: auto; }
+
+    /* The selected sleeve rises over the crate wall */
+    .record-link:hover .sleeve,
+    .record-link:focus-visible .sleeve {
+      transform: translateY(-58px) rotate(-3deg);
     }
 
-    /* Pull the sleeve up and the vinyl out of the crate */
-    .story:hover .sleeve,
-    .story:focus-visible .sleeve {
-      transform: translateY(-42px) rotate(-2deg);
+    .record-link:hover .vinyl,
+    .record-link:focus-visible .vinyl {
+      transform: translate(48px, -24px) rotate(12deg);
     }
 
-    .story:hover .vinyl,
-    .story:focus-visible .vinyl {
-      transform: translate(48px, -15px) rotate(12deg);
-    }
-
-    .about {
-      max-width: 680px;
-      color: var(--muted);
-    }
+    .about { max-width: 680px; color: #65655d; }
 
     footer {
-      padding: 24px 0 48px;
-      border-top: 1px solid #c9c4b8;
-    }
-
-    footer a {
-      color: var(--ink);
-      text-underline-offset: 3px;
+      padding: 24px 0 44px;
+      border-top: 1px solid #c8c2b5;
     }
 
     @media (max-width: 500px) {
-      .crate {
-        padding-right: 12px;
-        padding-left: 12px;
-      }
-
-      .records {
-        gap: 12px;
-        padding: 0 4px;
-      }
-
-      .story {
-        flex-basis: 145px;
-      }
+      .crate { padding-right: 12px; padding-left: 12px; }
+      .records { gap: 14px; }
+      .record-link { flex-basis: 124px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-      }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
@@ -303,62 +243,62 @@
   </header>
 
   <main>
-    <section aria-labelledby="clips-heading">
-      <h2 id="clips-heading">Selected clips</h2>
-      <p class="hint">Hover over a record to pull it from the crate, then click to read.</p>
+    <section>
+      <h2>Selected clips</h2>
+      <p class="hint">Hover over a sleeve to pull it out of the crate. Click to read the story.</p>
 
       <div class="crate">
         <div class="records">
 
-          <a class="story"
+          <a class="record-link"
              href="https://example.com/your-story"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Read: Headline of your first story">
-            <span class="vinyl" style="--label: #bd5035" aria-hidden="true"></span>
-            <span class="sleeve" style="--sleeve: #e5bd63">
-              <span class="pub">Publication</span>
+            <span class="vinyl" style="--label:#bd5035" aria-hidden="true"></span>
+            <span class="sleeve" style="--cover:#dfb95e">
+              <span class="publication">Publication</span>
               <span class="headline">Headline of your first story</span>
-              <span class="issue">Selected clip · 001</span>
+              <span class="number">Clip 001 · 2026</span>
             </span>
           </a>
 
-          <a class="story"
+          <a class="record-link"
              href="https://example.com/another-story"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Read: Headline of another story">
-            <span class="vinyl" style="--label: #577b72" aria-hidden="true"></span>
-            <span class="sleeve" style="--sleeve: #a8c1ad">
-              <span class="pub">Publication</span>
+            <span class="vinyl" style="--label:#577b72" aria-hidden="true"></span>
+            <span class="sleeve" style="--cover:#98b5a1">
+              <span class="publication">Publication</span>
               <span class="headline">Headline of another story</span>
-              <span class="issue">Selected clip · 002</span>
+              <span class="number">Clip 002 · 2025</span>
             </span>
           </a>
 
-          <a class="story"
+          <a class="record-link"
              href="https://example.com/one-more-story"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Read: Headline of one more story">
-            <span class="vinyl" style="--label: #bd5035" aria-hidden="true"></span>
-            <span class="sleeve" style="--sleeve: #d88770">
-              <span class="pub">Publication</span>
+            <span class="vinyl" style="--label:#d6a640" aria-hidden="true"></span>
+            <span class="sleeve" style="--cover:#d88770">
+              <span class="publication">Publication</span>
               <span class="headline">Headline of one more story</span>
-              <span class="issue">Selected clip · 003</span>
+              <span class="number">Clip 003 · 2025</span>
             </span>
           </a>
 
-          <a class="story"
+          <a class="record-link"
              href="https://example.com/fourth-story"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Read: Headline of another clip">
-            <span class="vinyl" style="--label: #d5a83f" aria-hidden="true"></span>
-            <span class="sleeve" style="--sleeve: #8fa9c5">
-              <span class="pub">Publication</span>
+            <span class="vinyl" style="--label:#bd5035" aria-hidden="true"></span>
+            <span class="sleeve" style="--cover:#8fa9c5">
+              <span class="publication">Publication</span>
               <span class="headline">Headline of another clip</span>
-              <span class="issue">Selected clip · 004</span>
+              <span class="number">Clip 004 · 2025</span>
             </span>
           </a>
 
@@ -366,8 +306,8 @@
       </div>
     </section>
 
-    <section aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
+    <section>
+      <h2>About</h2>
       <p class="about">
         Add a short bio here: your current role, the subjects you cover,
         and anything else you want editors or readers to know.
@@ -375,7 +315,7 @@
     </section>
   </main>
 
-  <footer id="contact">
+  <footer>
     <p>Contact: <a href="mailto:you@example.com">you@example.com</a></p>
   </footer>
 </body>
